@@ -25,3 +25,11 @@ or an unsupported HTML entity in an Amazon link. Non-Amazon links (e.g. Craighil
 npm test        # run tests (Node 20+)
 npm run build   # build and validate _site/
 ```
+
+## Site focus
+
+VoltPick publishes buying guides for kitchen and home, home organization, home office,
+practical tech, and money-saving product recommendations. Crypto, generic make-money or
+side-hustle pages, AZ Code Review, and Digistore24 offers have been retired. The old URLs
+remain as noindex stubs so existing links do not 404. Do not add those topics back, and
+do not introduce `/go/` or voltpick-tracker/Render redirect links.
