@@ -11,7 +11,7 @@ const TAG_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,60}-\d{2}$/;
 // double-quoted, single-quoted or unquoted values.
 const HREF_RE = /(\shref\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
 const valueOf = m => (m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : m[4]);
-const BASE = 'https://eddieh367-create.github.io/voltpick/';
+const BASE = 'https://getvoltpick.com/';
 
 function loadConfig(file) {
   let cfg;

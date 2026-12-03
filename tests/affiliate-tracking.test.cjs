@@ -8,7 +8,7 @@ function click(href, dataset = {}, targetOverride) {
   let listener;
   const window = {};
   const document = {
-    title: 'Example guide', baseURI: 'https://eddieh367-create.github.io/voltpick/',
+    title: 'Example guide', baseURI: 'https://getvoltpick.com/',
     createElement: () => ({}), head: { appendChild() {} },
     addEventListener: (name, fn) => { assert.equal(name, 'click'); listener = fn; }
   };
