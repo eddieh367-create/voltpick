@@ -5,3 +5,16 @@
 .book-card p{margin:0 0 16px;color:#554e5c;font-size:.92rem;flex:1}
 .books-note{margin:0 0 8px}
 @media(max-width:700px){.book-grid{grid-template-columns:1fr}}
+
+.book-author-section{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.book-section-kicker{color:var(--purple)}
+.book-author-section h2{margin:6px 0 8px}
+.book-section-intro{margin:0 0 6px;color:var(--muted)}
+.book-grid-single{grid-template-columns:1fr}
+.book-card-feature{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
+.book-card-feature img{max-width:300px;margin:0 auto}
+.book-card-feature h3{margin:0 0 6px;font-size:1.35rem;line-height:1.25;letter-spacing:-.025em}
+.book-card .book-meta{font-size:.82rem;font-weight:800;color:var(--purple);margin:0 0 12px}
+.book-card .book-price{font-size:1.05rem;font-weight:850;color:var(--ink);margin:0 0 14px;flex:0}
+.book-card-feature .shop-btn{display:inline-block;padding:11px 22px}
+@media(max-width:700px){.book-card-feature{grid-template-columns:1fr}}
