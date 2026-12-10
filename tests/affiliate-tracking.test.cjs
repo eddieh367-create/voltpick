@@ -63,10 +63,11 @@ test('production build tags every Amazon link with configured ID', () => {
   const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /techwellness|amzn\.to/);
 });
-test('earbuds link preserves search rather than guessing a product', () => {
+test('earbuds link points to the verified Galaxy Buds3 Pro product page', () => {
   const { out } = buildRepo();
   const html = fs.readFileSync(path.join(out, 'best-wireless-earbuds-under-100.html'), 'utf8');
-  assert.ok(html.includes('https://www.amazon.com/s?k=samsung+galaxy+buds+3+pro&amp;tag=' + CONFIG.amazonAssociateTag));
+  assert.ok(html.includes('https://www.amazon.com/dp/B0D9YZJ3V7?tag=' + CONFIG.amazonAssociateTag));
+  assert.ok(!html.includes('https://www.amazon.com/s?k=samsung+galaxy+buds+3+pro'));
 });
 test('Craighill and non-Amazon content preserved byte-for-byte', () => {
   const { out } = buildRepo();
