@@ -158,7 +158,7 @@ test('digital-tools page lists the $22 2027 bundle with Payhip tracking and the 
   assert.match(page, /href="https:\/\/payhip.com\/b\/Jqmu8"/);
   assert.match(page, /data-product="2027 Personal Money and Investing Bundle"/);
   assert.match(page, /\$22/);
-  assert.match(page, /Coming Soon on Amazon/);
+  assert.ok(page.includes('href="https://www.amazon.com/dp/B0HY3VLXGZ?tag=voltpick-20"'));
   assert.match(page, /\$11\.99/);
   assert.match(page, /For educational and personal organization purposes only\. Not financial, investment, tax, or legal advice\./);
   assert.doesNotMatch(page, /<form[\s>]/i);
