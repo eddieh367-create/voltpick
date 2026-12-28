@@ -143,7 +143,7 @@ test('numeric entities decoded faithfully; unknown named entities fail closed', 
   assert.ok(lib.validateHtml('<a href="https://www.amazon.com/s?k=a&quot;b&amp;tag=voltpick-20">', 'voltpick-20').errors.length > 0);
 });
 
-for (const [href, product] of [['https://payhip.com/b/xsB4a', 'Bill Tracker & Budget PDF'], ['https://payhip.com/b/n21OY', 'Complete Bill Tracker Bundle']]) {
+for (const [href, product] of [['https://payhip.com/b/xsB4a', 'Bill Tracker & Budget PDF'], ['https://payhip.com/b/n21OY', 'Complete Bill Tracker Bundle'], ['https://payhip.com/b/Jqmu8', '2027 Personal Money and Investing Bundle']]) {
   test('tracks Payhip digital product click separately: ' + href, () => {
     const events = click(href, { product });
     assert.equal(events.length, 1);
@@ -151,6 +151,18 @@ for (const [href, product] of [['https://payhip.com/b/xsB4a', 'Bill Tracker & Bu
     assert.deepEqual(events[0][2], { product_name: product, destination_url: href });
   });
 }
+test('digital-tools page lists the $22 2027 bundle with Payhip tracking and the educational disclaimer', () => {
+  const page = fs.readFileSync(path.join(__dirname, '../digital-tools.html'), 'utf8');
+  assert.match(page, /href="https:\/\/payhip.com\/b\/xsB4a"/);
+  assert.match(page, /href="https:\/\/payhip.com\/b\/n21OY"/);
+  assert.match(page, /href="https:\/\/payhip.com\/b\/Jqmu8"/);
+  assert.match(page, /data-product="2027 Personal Money and Investing Bundle"/);
+  assert.match(page, /\$22/);
+  assert.match(page, /Coming Soon on Amazon/);
+  assert.match(page, /\$11\.99/);
+  assert.match(page, /For educational and personal organization purposes only\. Not financial, investment, tax, or legal advice\./);
+  assert.doesNotMatch(page, /<form[\s>]/i);
+});
 for (const href of ['https://payhip.com.example.org/b/xsB4a', 'https://example.org/payhip.com']) {
   test('ignores unrelated Payhip-like destination: ' + href, () => assert.equal(click(href).length, 0));
 }
