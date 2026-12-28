@@ -181,3 +181,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .guide-grid-pet .product-card{min-height:100%}
 .pet-section{margin-top:40px}
 @media(max-width:900px){.guide-grid-pet{grid-template-columns:1fr}}
+
+/* Digital Tools & Printables */
+.dt-content{max-width:1180px;margin:auto;padding:42px 24px}
+.dt-content h2{color:var(--ink-purple);line-height:1.25}
+.dt-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dt-hero-secondary{display:inline-block;border:2px solid #fff;color:#fff;border-radius:999px;padding:11px 22px;font-weight:750;text-decoration:none}
+.dt-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0}
+.dt-tier{--c:#ffc933;--cd:#7a5200;--ct:#fff6d6}
+.dt-tier.dt-best{--c:#2fbf71;--cd:#14633b;--ct:#e2f7ec;outline:3px solid var(--ink-purple)}
+.dt-tier.dt-paper{--c:#4f8cff;--cd:#1d4ed8;--ct:#e6efff}
+.dt-tier p,.dt-next p{flex:0}
+.dt-badge{align-self:flex-start;background:var(--ink-purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;margin-bottom:14px}
+.dt-price{font-size:2.5rem;font-weight:850;line-height:1.1;color:var(--ink-purple);margin:0 0 6px}
+.dt-price small{font-size:.95rem;font-weight:600}
+.dt-tier ul,.dt-check{padding-left:22px;margin:0 0 22px}
+.dt-tier li,.dt-check li{margin-bottom:9px}
+.dt-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.dt-content .book-card .shop-btn{align-self:stretch}
+.dt-section{margin-top:52px}
+.dt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dt-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dt-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.dt-panel h3{margin-top:0;color:var(--ink-purple)}
+.dt-panel p:last-child{margin-bottom:0}
+.dt-edition{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.dt-small{font-size:.86rem;color:#554e5c}
+.dt-next{--c:#19b5a5;--cd:#0b6b62;--ct:#e0f7f4}
+@media(max-width:900px){.dt-tiers,.dt-three{grid-template-columns:1fr}.dt-two{grid-template-columns:1fr}.dt-content .section-head{display:block}.dt-content .section-head p{margin-top:12px}}
+.dt-coming{display:block;background:var(--ct);color:var(--cd);border:2px solid var(--c);border-radius:999px;padding:11px 22px;text-align:center;font-weight:800}

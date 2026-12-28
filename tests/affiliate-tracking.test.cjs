@@ -142,3 +142,15 @@ test('numeric entities decoded faithfully; unknown named entities fail closed', 
   assert.throws(() => lib.rewriteHtml('<a href="https://www.amazon.com/s?k=a&quot;b">', 'voltpick-20'), /entity/);
   assert.ok(lib.validateHtml('<a href="https://www.amazon.com/s?k=a&quot;b&amp;tag=voltpick-20">', 'voltpick-20').errors.length > 0);
 });
+
+for (const [href, product] of [['https://payhip.com/b/xsB4a', 'Bill Tracker & Budget PDF'], ['https://payhip.com/b/n21OY', 'Complete Bill Tracker Bundle']]) {
+  test('tracks Payhip digital product click separately: ' + href, () => {
+    const events = click(href, { product });
+    assert.equal(events.length, 1);
+    assert.equal(events[0][1], 'digital_product_click');
+    assert.deepEqual(events[0][2], { product_name: product, destination_url: href });
+  });
+}
+for (const href of ['https://payhip.com.example.org/b/xsB4a', 'https://example.org/payhip.com']) {
+  test('ignores unrelated Payhip-like destination: ' + href, () => assert.equal(click(href).length, 0));
+}

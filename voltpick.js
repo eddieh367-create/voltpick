@@ -18,6 +18,13 @@
     catch (_) { return; }
     if (destination.protocol !== 'https:' && destination.protocol !== 'http:') return;
     var host = destination.hostname.toLowerCase();
+    if (host === 'payhip.com' || host === 'www.payhip.com') {
+      window.gtag('event', 'digital_product_click', {
+        product_name: link.dataset.product || document.title,
+        destination_url: destination.href
+      });
+      return;
+    }
     var partner;
     if (host === 'amazon.com' || host.endsWith('.amazon.com') || host === 'amzn.to') {
       partner = 'Amazon';
