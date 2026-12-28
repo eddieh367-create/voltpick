@@ -216,3 +216,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 @media(max-width:900px){.dt-three{grid-template-columns:1fr}.dt-two{grid-template-columns:1fr}.dt-content .section-head{display:block}.dt-content .section-head p{margin-top:12px}}
 @media(max-width:700px){.dt-tiers{grid-template-columns:1fr}}
 .dt-coming{display:block;background:var(--ct);color:var(--cd);border:2px solid var(--c);border-radius:999px;padding:11px 22px;text-align:center;font-weight:800}
+
+/* Guide video preview */
+.guide-video{margin:28px auto 10px;padding:0;max-width:340px;text-align:center}
+.guide-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#1f1040;border:1px solid var(--line);box-shadow:0 10px 28px rgba(31,16,64,.12)}
+.guide-video figcaption{margin:12px 0 0;font-size:.86rem;line-height:1.4;color:#554e5c}
