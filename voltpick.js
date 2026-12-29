@@ -28,7 +28,7 @@
     var partner;
     if (host === 'amazon.com' || host.endsWith('.amazon.com') || host === 'amzn.to') {
       partner = 'Amazon';
-    } else if (host === 'tidd.ly' && link.dataset.affiliatePartner === 'Craighill') {
+    } else if ((host === 'tidd.ly' || host === 'craighill.co' || host === 'www.craighill.co') && link.dataset.affiliatePartner === 'Craighill') {
       partner = 'Craighill';
     } else {
       return;
