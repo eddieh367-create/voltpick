@@ -30,6 +30,11 @@ test('tracks explicitly labelled Craighill Awin link once', () => {
   assert.equal(events.length, 1);
   assert.deepEqual(events[0][2], { affiliate_partner: 'Craighill', product_name: 'Craighill Desk Knife', destination_url: 'https://tidd.ly/3U2wJtr' });
 });
+test('tracks explicitly labelled Craighill product page once', () => {
+  const events = click('https://craighill.co/products/industry-desk-set', { product: 'Craighill Industry Desk Set', affiliatePartner: 'Craighill' });
+  assert.equal(events.length, 1);
+  assert.deepEqual(events[0][2], { affiliate_partner: 'Craighill', product_name: 'Craighill Industry Desk Set', destination_url: 'https://craighill.co/products/industry-desk-set' });
+});
 test('falls back to guide title', () => assert.equal(click('https://amzn.to/example')[0][2].product_name, 'Example guide'));
 for (const href of ['https://tidd.ly/unlabelled', 'https://example.com/?url=amazon.com', 'https://amazon.com.example.org/', 'https://example.org/amazon.com', '/voltpick-blog.html', 'http://[', 'javascript:alert(1)', 'mailto:amazon.com']) {
   test('ignores unrelated or invalid destination: ' + href, () => assert.equal(click(href).length, 0));
@@ -159,7 +164,10 @@ test('digital-tools page lists the $22 2027 bundle with Payhip tracking and the 
   assert.match(page, /data-product="2027 Personal Money and Investing Bundle"/);
   assert.match(page, /\$22/);
   assert.ok(page.includes('href="https://www.amazon.com/dp/B0HY3VLXGZ?tag=voltpick-20"'));
-  assert.match(page, /\$11\.99/);
+  assert.match(page, /Check today's price on Amazon/);
+  assert.doesNotMatch(page, /\$11\.99/);
+  assert.match(page, /\$9/);
+  assert.match(page, /\$17/);
   assert.match(page, /For educational and personal organization purposes only\. Not financial, investment, tax, or legal advice\./);
   assert.doesNotMatch(page, /<form[\s>]/i);
 });

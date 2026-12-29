@@ -196,6 +196,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .dt-badge{align-self:flex-start;background:var(--ink-purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;margin-bottom:14px}
 .dt-price{font-size:2.5rem;font-weight:850;line-height:1.1;color:var(--ink-purple);margin:0 0 6px}
 .dt-price small{font-size:.95rem;font-weight:600}
+.dt-price-note{font-size:1.2rem;font-weight:750;line-height:1.3}
 .dt-tier ul,.dt-check{padding-left:22px;margin:0 0 22px}
 .dt-tier li,.dt-check li{margin-bottom:9px}
 .dt-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
