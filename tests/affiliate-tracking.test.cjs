@@ -156,20 +156,8 @@ for (const [href, product] of [['https://payhip.com/b/xsB4a', 'Bill Tracker & Bu
     assert.deepEqual(events[0][2], { product_name: product, destination_url: href });
   });
 }
-test('digital-tools page lists the $22 2027 bundle with Payhip tracking and the educational disclaimer', () => {
-  const page = fs.readFileSync(path.join(__dirname, '../digital-tools.html'), 'utf8');
-  assert.match(page, /href="https:\/\/payhip.com\/b\/xsB4a"/);
-  assert.match(page, /href="https:\/\/payhip.com\/b\/n21OY"/);
-  assert.match(page, /href="https:\/\/payhip.com\/b\/Jqmu8"/);
-  assert.match(page, /data-product="2027 Personal Money and Investing Bundle"/);
-  assert.match(page, /\$22/);
-  assert.ok(page.includes('href="https://www.amazon.com/dp/B0HY3VLXGZ?tag=voltpick-20"'));
-  assert.match(page, /Check today's price on Amazon/);
-  assert.doesNotMatch(page, /\$11\.99/);
-  assert.match(page, /\$9/);
-  assert.match(page, /\$17/);
-  assert.match(page, /For educational and personal organization purposes only\. Not financial, investment, tax, or legal advice\./);
-  assert.doesNotMatch(page, /<form[\s>]/i);
+test('digital-tools page is removed from the published site', () => {
+  assert.equal(fs.existsSync(path.join(__dirname, '../digital-tools.html')), false);
 });
 for (const href of ['https://payhip.com.example.org/b/xsB4a', 'https://example.org/payhip.com']) {
   test('ignores unrelated Payhip-like destination: ' + href, () => assert.equal(click(href).length, 0));
