@@ -28,8 +28,7 @@ npm run build   # build and validate _site/
 
 ## Site focus
 
-VoltPick publishes buying guides for kitchen and home, home organization, home office,
-practical tech, and money-saving product recommendations. Crypto, generic make-money or
-side-hustle pages, AZ Code Review, and Digistore24 offers have been retired. The old URLs
-remain as noindex stubs so existing links do not 404. Do not add those topics back, and
-do not introduce `/go/` or voltpick-tracker/Render redirect links.
+VoltPick publishes buying guides for kitchen, home, and home office products.
+Books, pet gear, printables, digital downloads, crypto, make-money pages, and AI-tool
+pages are out of scope and should not be added back. Do not introduce `/go/` or
+voltpick-tracker/Render redirect links.

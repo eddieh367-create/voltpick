@@ -4,13 +4,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const RETIRED_PAGES = [
+const REMOVED_PAGES = [
   'az-code-review.html',
   'best-ai-tools-2026.html',
   'crypto-for-beginners.html',
   'how-to-make-money-with-ai.html',
   'save-500-this-month.html',
   'what-is-affiliate-marketing.html',
+  'books.html',
+  'grandfathers-watch.html',
+  'digital-tools.html',
+  'guides/payday-reset-budget.html',
+  'pet-gear.html',
+  'dog-walking-essentials.html',
+  'cat-litter-organization.html',
+  'pet-travel-car-gear.html',
+  'pet-grooming-deshedding-tools.html',
+  'pet-slow-feeders-water-fountains.html',
 ];
 const BANNED_HREF = /\/go\/|voltpick-tracker|onrender\.com|digistore24|coinbase\.com/i;
 const DISCLOSURE = /As an Amazon Associate I earn from qualifying purchases/i;
@@ -25,29 +35,37 @@ function hrefs(html) {
   return Array.from(html.matchAll(HREF_RE), (m) => m[1]);
 }
 
-test('retired off-niche pages stay noindex stubs and stay out of the sitemap', () => {
+test('removed and retired pages are deleted and stay out of the sitemap', () => {
   const sitemap = read('sitemap.xml');
   assert.equal(fs.existsSync(path.join(ROOT, 'sitemap_2.xml')), false, 'stale sitemap_2.xml should be removed');
-  for (const page of RETIRED_PAGES) {
-    const html = read(page);
-    assert.match(html, /<meta\s+name="robots"\s+content="noindex,follow"/i, page + ' should be noindex');
-    assert.match(html, /<link\s+rel="canonical"/i, page + ' should have a canonical to an on-niche page');
-    assert.match(html, /This (page has been|legacy page has been) retired/i, page);
-    assert.doesNotMatch(sitemap, new RegExp(page.replace('.', '\\.')), page + ' should not be in sitemap.xml');
-    assert.match(html, /href="https:\/\/getvoltpick\.com\//, page + ' canonical must use getvoltpick.com');
+  for (const page of REMOVED_PAGES) {
+    assert.equal(fs.existsSync(path.join(ROOT, page)), false, page + ' should be deleted');
+    assert.doesNotMatch(sitemap, new RegExp(page.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), page + ' should not be in sitemap.xml');
   }
 });
 
-test('nav, homepage, directory, sitemap and footer do not link to retired pages', () => {
-  const discoverable = htmlFiles.filter((name) => !RETIRED_PAGES.includes(name));
+test('remaining pages, sitemap and robots do not link to removed pages', () => {
   const offenders = [];
-  for (const page of ['sitemap.xml', 'robots.txt', ...discoverable]) {
+  const pages = htmlFiles.concat(
+    fs.existsSync(path.join(ROOT, 'guides'))
+      ? fs.readdirSync(path.join(ROOT, 'guides')).filter((name) => name.endsWith('.html')).map((name) => 'guides/' + name)
+      : []
+  );
+  for (const page of ['sitemap.xml', 'robots.txt', ...pages]) {
     const text = read(page);
-    for (const retired of RETIRED_PAGES) {
-      if (text.includes(retired)) offenders.push(page + ' -> ' + retired);
+    for (const removed of REMOVED_PAGES) {
+      if (text.includes(removed)) offenders.push(page + ' -> ' + removed);
     }
+    if (/pageandhome\.com|petcrewpick\.com|payhip\.com/i.test(text)) offenders.push(page + ' -> off-site leftover');
   }
   assert.deepEqual(offenders, []);
+});
+
+test('custom 404 points visitors to kitchen, home and home office guides', () => {
+  const html = read('404.html');
+  assert.match(html, /kitchen, home, and home office/i);
+  assert.match(html, /voltpick-blog\.html#home-kitchen/);
+  assert.match(html, /voltpick-blog\.html#office/);
 });
 
 test('site HTML has no /go/, tracker, Digistore24 or Coinbase links', () => {
